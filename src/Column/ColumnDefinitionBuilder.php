@@ -100,8 +100,7 @@ final class ColumnDefinitionBuilder extends AbstractColumnDefinitionBuilder
         $size = $column->getSize();
         $scale = $column->getScale();
 
-        /** @psalm-suppress DocblockTypeContradiction */
-        return match ($dbType) {
+        return match ($dbType) { // @phpstan-ignore return.type
             default => $dbType,
             null => match ($column->getType()) {
                 ColumnType::BOOLEAN => 'char(1)',

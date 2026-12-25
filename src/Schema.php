@@ -31,7 +31,7 @@ use function is_string;
 /**
  * Implements the Oracle Server specific schema, supporting Oracle Server 11C and above.
  *
- * @psalm-type ColumnArray = array{
+ * @phpstan-type ColumnArray = array{
  *   column_name: string,
  *   data_type: string,
  *   data_scale: string|null,
@@ -47,19 +47,16 @@ use function is_string;
  *   table: string
  * }
  *
- * @psalm-type ConstraintArray = array<
- *   array-key,
- *   array {
- *     name: string,
- *     column_name: string,
- *     type: string,
- *     foreign_table_schema: string,
- *     foreign_table_name: string,
- *     foreign_column_name: string,
- *     on_delete: ReferentialAction::*,
- *     check_expr: string
- *   }
- * >
+ * @phpstan-type ConstraintArray = array{
+ *   name: string,
+ *   column_name: string,
+ *   type: string,
+ *   foreign_table_schema: string,
+ *   foreign_table_name: string,
+ *   foreign_column_name: string,
+ *   on_delete: ReferentialAction::*,
+ *   check_expr: string
+ * }[]
  */
 final class Schema extends AbstractPdoSchema
 {
@@ -154,8 +151,6 @@ final class Schema extends AbstractPdoSchema
      *     len: int,
      *     precision: int,
      * } $metadata
-     *
-     * @psalm-suppress MoreSpecificImplementedParamType
      */
     protected function loadResultColumn(array $metadata): ?ColumnInterface
     {
@@ -187,7 +182,6 @@ final class Schema extends AbstractPdoSchema
             $columnInfo['size'] = $metadata['precision'];
         }
 
-        /** @psalm-suppress PossiblyUndefinedArrayOffset, InvalidArrayOffset */
         match ($dbType) {
             'timestamp',
             'timestamp with time zone',
@@ -206,7 +200,6 @@ final class Schema extends AbstractPdoSchema
 
         $columnInfo['notNull'] = in_array('not_null', $metadata['flags'], true);
 
-        /** @psalm-suppress MixedArgumentTypeCoercion */
         return $this->db->getColumnFactory()->fromDbType($dbType, $columnInfo);
     }
 
@@ -252,7 +245,7 @@ final class Schema extends AbstractPdoSchema
             ':tableName' => $nameParts['name'],
         ])->queryAll();
 
-        /** @psalm-var list<array<string,mixed>> $indexes */
+        /** @var list<array<string,mixed>> $indexes */
         $indexes = array_map(array_change_key_case(...), $indexes);
         $indexes = DbArrayHelper::arrange($indexes, ['name']);
 
@@ -260,7 +253,7 @@ final class Schema extends AbstractPdoSchema
 
         /**
          * @var string $name
-         * @var array[] $index
+         * @var array<string, mixed>[] $index
          */
         foreach ($indexes as $name => $index) {
             $columnNames = array_column($index, 'column_name');
@@ -369,14 +362,13 @@ final class Schema extends AbstractPdoSchema
             return false;
         }
 
-        /** @psalm-var string[][] $info */
         foreach ($columns as $info) {
             $info = array_change_key_case($info);
 
             $info['schema'] = $schemaName;
             $info['table'] = $tableName;
 
-            /** @psalm-var ColumnArray $info */
+            /** @var ColumnArray $info */
             $column = $this->loadColumn($info);
 
             $table->column($info['column_name'], $column);
@@ -424,11 +416,9 @@ final class Schema extends AbstractPdoSchema
     /**
      * Loads the column information into a {@see ColumnInterface} object.
      *
-     * @param array $info The column information.
+     * @param ColumnArray $info The column information.
      *
      * @return ColumnInterface The column object.
-     *
-     * @psalm-param ColumnArray $info The column information.
      */
     private function loadColumn(array $info): ColumnInterface
     {
@@ -509,8 +499,10 @@ final class Schema extends AbstractPdoSchema
             ':tableName' => $nameParts['name'],
         ])->queryAll();
 
-        /** @psalm-var list<array<string,mixed>> $constraints */
+        /** @var list<array<string,mixed>> $constraints */
         $constraints = array_map(array_change_key_case(...), $constraints);
+
+        /** @var array<'R'|'C', array<string, ConstraintArray>> $constraints */
         $constraints = DbArrayHelper::arrange($constraints, ['type', 'name']);
 
         $result = [
@@ -521,7 +513,7 @@ final class Schema extends AbstractPdoSchema
         foreach ($constraints as $type => $names) {
             /**
              * @var string $name
-             * @psalm-var ConstraintArray $constraint
+             * @var ConstraintArray $constraint
              */
             foreach ($names as $name => $constraint) {
                 match ($type) {
@@ -550,7 +542,7 @@ final class Schema extends AbstractPdoSchema
     }
 
     /**
-     * @psalm-return list<string>|null
+     * @return list<string>|null
      */
     private function tryGetEnumValuesFromCheck(string $columnName, ?string $check): ?array
     {

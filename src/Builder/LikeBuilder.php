@@ -22,6 +22,8 @@ final class LikeBuilder extends \Yiisoft\Db\QueryBuilder\Condition\Builder\LikeB
     /**
      * `\` is initialized in {@see buildLike()} method since there is a need to choose replacement value
      * based on {@see Quoter::quoteValue()}.
+     *
+     * @var array<string, string>
      */
     protected array $escapingReplacements = [
         '%' => '!%',

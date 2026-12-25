@@ -55,7 +55,7 @@ final class Command extends AbstractPdoCommand
         $tableColumns = $tableSchema->getColumns();
 
         /**
-         * @psalm-var array<string, array{
+         * @var array<string, array{
          *     column: string,
          *     value: mixed,
          *     dataType: DataType::*,
@@ -117,7 +117,7 @@ final class Command extends AbstractPdoCommand
         SELECT PDB_NAME FROM DBA_PDBS WHERE PDB_NAME NOT IN ('PDB\$SEED', 'PDB\$ROOT', 'ORCLPDB1', 'XEPDB1')
         SQL;
 
-        return $this->setSql($sql)->queryColumn();
+        return $this->setSql($sql)->queryColumn(); // @phpstan-ignore return.type
     }
 
     protected function bindPendingParams(): void
@@ -130,7 +130,7 @@ final class Command extends AbstractPdoCommand
                     $name,
                     $paramsPassedByReference[$name],
                     $param->type,
-                    strlen((string) $param->value),
+                    strlen((string) $param->value), // @phpstan-ignore cast.string
                 );
             } else {
                 $this->pdoStatement?->bindValue($name, $param->value, $param->type);
