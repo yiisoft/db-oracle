@@ -16,7 +16,7 @@ use Stringable;
 final class Dsn implements Stringable
 {
     /**
-     * @psalm-param array<string,string> $options
+     * @param array<string,string> $options
      */
     public function __construct(
         public readonly string $driver = 'oci',

@@ -190,7 +190,6 @@ end;';
                     $names = $tableSchema->getPrimaryKey();
                 } else {
                     /**
-                     * @psalm-suppress PossiblyNullArgument
                      * @var string[] $names
                      */
                     $names = [array_key_first($tableSchema->getColumns())];

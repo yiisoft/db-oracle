@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Yiisoft\Db\Oracle\Builder;
 
 use Yiisoft\Db\Expression\Function\Builder\MultiOperandFunctionBuilder;
-use Yiisoft\Db\Expression\Function\Greatest;
 use Yiisoft\Db\Expression\Function\Longest;
 use Yiisoft\Db\Expression\Function\MultiOperandFunction;
 
@@ -24,14 +23,6 @@ use Yiisoft\Db\Expression\Function\MultiOperandFunction;
  */
 final class LongestBuilder extends MultiOperandFunctionBuilder
 {
-    /**
-     * Builds a SQL expression to represent the function which returns the longest string.
-     *
-     * @param Greatest $expression The expression to build.
-     * @param array $params The parameters to bind.
-     *
-     * @return string The SQL expression.
-     */
     protected function buildFromExpression(MultiOperandFunction $expression, array &$params): string
     {
         $selects = [];

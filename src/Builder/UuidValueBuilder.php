@@ -26,7 +26,6 @@ final class UuidValueBuilder implements ExpressionBuilderInterface
 {
     public function build(ExpressionInterface $expression, array &$params = []): string
     {
-        /** @var UuidValue $expression */
         return "HEXTORAW('" . str_replace('-', '', $expression->value) . "')";
     }
 }

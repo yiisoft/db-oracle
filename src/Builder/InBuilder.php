@@ -19,6 +19,8 @@ use function is_array;
 
 /**
  * Build an object of {@see In} or {@see NotIn} into SQL expressions for Oracle Server.
+ *
+ * @phpstan-import-type ParamsType from \Yiisoft\Db\Connection\ConnectionInterface
  */
 final class InBuilder extends \Yiisoft\Db\QueryBuilder\Condition\Builder\InBuilder
 {
@@ -26,7 +28,7 @@ final class InBuilder extends \Yiisoft\Db\QueryBuilder\Condition\Builder\InBuild
      * The Method builds the raw SQL from the $expression that won't be additionally escaped or quoted.
      *
      * @param In|NotIn $expression The expression to build.
-     * @param array $params The binding parameters.
+     * @param ParamsType $params The binding parameters.
      *
      * @throws Exception
      * @throws InvalidArgumentException
@@ -47,7 +49,7 @@ final class InBuilder extends \Yiisoft\Db\QueryBuilder\Condition\Builder\InBuild
      *
      * This method splits long `IN` condition into series of smaller ones.
      *
-     * @param array $params The binding parameters.
+     * @param ParamsType $params The binding parameters.
      *
      * @throws Exception
      * @throws InvalidArgumentException

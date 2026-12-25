@@ -21,8 +21,7 @@ final class ColumnFactory extends AbstractColumnFactory
      *
      * @link https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Data-Types.html
      *
-     * @var string[]
-     * @psalm-var array<string, ColumnType::*>
+     * @var array<string, ColumnType::*>
      */
     protected const TYPE_MAP = [
         'char' => ColumnType::CHAR,

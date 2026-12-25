@@ -28,6 +28,7 @@ final class ColumnDefinitionParser extends \Yiisoft\Db\Syntax\ColumnDefinitionPa
     public function parse(string $definition): array
     {
         preg_match(self::TYPE_PATTERN, $definition, $matches);
+        /** @var array{0: string, 1: string, 2?: string, 3?: string, 4?: string, 5?: string, 6?: string, 7?: string} $matches */
 
         /** @var string $type */
         $type = preg_replace('/\s*\(\d+\)/', '', $matches[4] ?? $matches[1]);
@@ -51,12 +52,20 @@ final class ColumnDefinitionParser extends \Yiisoft\Db\Syntax\ColumnDefinitionPa
         }
 
         if (isset($matches[7])) {
-            /** @psalm-var positive-int */
             $info['dimension'] = substr_count($matches[7], '[');
         }
 
         $extra = substr($definition, strlen($matches[0]));
 
+        /**
+         * @var array{
+         *     type: lowercase-string,
+         *     dimension?: positive-int,
+         *     scale?: int,
+         *     size?: int,
+         *     values?: list<string>
+         * } $info
+         */
         return $info + $this->extraInfo($extra);
     }
 }
