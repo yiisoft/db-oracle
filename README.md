@@ -24,7 +24,7 @@ Driver supports Oracle 12c - 21c.
 
 ## Requirements
 
-- PHP 8.1 - 8.5.
+- PHP 8.1 - 8.6.
 - `pdo_oci` PHP extension.
 
 ## Installation
